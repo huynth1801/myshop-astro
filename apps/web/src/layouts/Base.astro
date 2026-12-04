@@ -6,6 +6,7 @@ import Header from '../components/astro/Header.astro';
 import { CartBridge } from '../components/react/CartBridge';
 import ToastContainer from '../components/react/ToastContainer';
 import { ChatWidget } from '../components/react/ChatWidget';
+import { isCartEnabled } from '../lib/cart-feature';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ interface Props {
 
 const { title, description, ogImage } = Astro.props;
 const canonical = Astro.props.canonical ?? Astro.url.pathname;
+const cartEnabled = isCartEnabled();
 ---
 
 <!doctype html>
@@ -48,7 +50,7 @@ const canonical = Astro.props.canonical ?? Astro.url.pathname;
         <p>© {new Date().getFullYear()} Thuy Shop</p>
       </div>
     </footer>
-    <CartBridge client:idle />
+    {cartEnabled && <CartBridge client:idle />}
     <ToastContainer client:idle />
     <ChatWidget client:idle />
 
