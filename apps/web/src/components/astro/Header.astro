@@ -2,8 +2,10 @@
 import CartWidget from '../react/CartWidget';
 import AuthButton from '../react/AuthButton';
 import OrdersNavButton from '../react/OrdersNavButton';
+import { isCartEnabled } from '../../lib/cart-feature';
 
 const isAdmin = Astro.url.pathname.startsWith('/admin');
+const cartEnabled = isCartEnabled();
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-background">
@@ -52,7 +54,7 @@ const isAdmin = Astro.url.pathname.startsWith('/admin');
     <div class="flex items-center gap-2">
       {!isAdmin && <OrdersNavButton client:load />}
       <AuthButton client:only="react" />
-      {!isAdmin && <CartWidget client:load />}
+      {!isAdmin && cartEnabled && <CartWidget client:load />}
     </div>
   </div>
 

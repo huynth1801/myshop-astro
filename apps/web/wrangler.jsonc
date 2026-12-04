@@ -13,7 +13,8 @@
   "vars": {
     "SITE_URL": "https://thuyshop.store",
     "API_BASE_URL": "https://api.thuyshop.store",
-    "PUBLIC_API_URL": "https://api.thuyshop.store"
+    "PUBLIC_API_URL": "https://api.thuyshop.store",
+    "PUBLIC_CART_ENABLED": "false"
   },
   "observability": {
     "logs": {

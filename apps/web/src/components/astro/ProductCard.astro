@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import type { ProductSummary } from '../../lib/api/products';
 import { resolveImageUrl } from '../../lib/api/urls';
 import { formatCents } from '../../lib/money';
+import { isCartEnabled } from '../../lib/cart-feature';
 
 interface Props {
   product: ProductSummary;
@@ -20,6 +21,7 @@ const discount =
     : 0;
 const isNew = Date.now() - Date.parse(product.createdAt) < 14 * 24 * 3600 * 1000;
 const quickAddVariant = product.inStock ? product.defaultVariantId : null;
+const cartEnabled = isCartEnabled();
 ---
 
 <article class="group relative flex flex-col">
@@ -78,7 +80,7 @@ const quickAddVariant = product.inStock ? product.defaultVariantId : null;
     </div>
 
     <!-- Quick Add Slide-Up Pill Button -->
-    {quickAddVariant && (
+    {cartEnabled && quickAddVariant && (
       <div class="pointer-events-none absolute inset-x-3 bottom-3 z-20 hidden justify-center md:flex">
         <button
           type="button"

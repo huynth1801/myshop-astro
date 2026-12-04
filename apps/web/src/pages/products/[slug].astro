@@ -12,9 +12,11 @@ import {
 } from '../../lib/api/products';
 import { resolveImageUrl } from '../../lib/api/urls';
 import { formatCents, centsToDecimalString } from '../../lib/money';
+import { isCartEnabled } from '../../lib/cart-feature';
 
 // ADR 0011: catalog renders on demand so admin edits show up immediately.
 export const prerender = false;
+const cartEnabled = isCartEnabled();
 
 const { slug } = Astro.params;
 if (!slug) {
@@ -99,7 +101,7 @@ const galleryImages = product.images.map((img) => ({
         <p class="mt-4 text-sm leading-relaxed text-foreground-secondary">{product.shortDescription}</p>
       )}
 
-      {product.inStock && variantOptions.length > 0 ? (
+      {cartEnabled && product.inStock && variantOptions.length > 0 ? (
         <div class="mt-6">
           <AddToCartButton client:load variants={variantOptions} />
         </div>

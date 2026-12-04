@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly API_BASE_URL: string;
   /** API base for browser islands (cart). PUBLIC_ = visible in the client bundle. */
   readonly PUBLIC_API_URL: string;
+  /** Disable storefront cart and checkout when set to false. */
+  readonly PUBLIC_CART_ENABLED: string;
 }
 
 interface ImportMeta {

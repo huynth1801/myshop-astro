@@ -2,8 +2,13 @@
 import Base from '../layouts/Base.astro';
 import CheckoutForm from '../components/react/CheckoutForm';
 import { Icon } from 'astro-icon/components';
+import { isCartEnabled } from '../lib/cart-feature';
 
 export const prerender = false;
+
+if (!isCartEnabled()) {
+  return Astro.redirect('/');
+}
 ---
 
 <Base title="Thanh toán" description="Hoàn tất đơn hàng và thanh toán nhanh chóng, an toàn tại Thuy Shop.">
